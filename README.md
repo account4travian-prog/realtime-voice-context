@@ -205,7 +205,7 @@ the cycle, re-applies the section if needed, and **reinstalls the systemd
 units if they were wiped**.
 
 The lesson that forced layer (c) into existence: **`/etc` does not survive VM
-replacement; the home directory does.** Our fast layer died exactly this way , 
+replacement; the home directory does.** Our fast layer died exactly this way, 
 a VM replacement about an hour before a regeneration removed the units, the
 regeneration landed unrepaired, and only the polling backstop caught it, about
 7 minutes later. Therefore:

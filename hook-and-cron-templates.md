@@ -113,11 +113,11 @@ interval, starting at `<FIRST SLOT + OFFSET>`.
 >    unit files are missing from the system unit directory (a VM replacement
 >    wipes it), reinstall from the canonical copies in the home directory,
 >    reload, enable, and verify active. Note a reinstall in the log line.
-> 5. Delivery rules, report to the user ONLY if: (a) CADENCE BREAK,
+> 5. Delivery rules: report to the user ONLY if: (a) CADENCE BREAK,
 >    (b) repair failed or the section is still missing afterwards, or
 >    (c) FIRM CONFIRMATION: this observation makes <N> consecutive on-time
->    points and the cadence log does not yet contain a FIRM-REPORTED marker
->   , then append the marker and report the confirmation once, listing the
+>    points and the cadence log does not yet contain a FIRM-REPORTED marker,
+>    then append the marker and report the confirmation once, listing the
 >    points. In all routine cases, send no report; the log line is the whole
 >    output. Do not edit the context file directly; repairs go through the
 >    repair script only.
