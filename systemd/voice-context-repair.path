@@ -1,0 +1,11 @@
+[Unit]
+Description=Watch the s2s voice context directory for regeneration
+
+[Path]
+# Watch the DIRECTORY, not context.md itself: regeneration replaces the file
+# by rename, and the directory is where that event is visible.
+PathModified=/home/REPLACE-ME-USERNAME/workspace/voice/s2s-context
+Unit=voice-context-repair.service
+
+[Install]
+WantedBy=default.target

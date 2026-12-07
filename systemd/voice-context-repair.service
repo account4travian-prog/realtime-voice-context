@@ -1,0 +1,8 @@
+[Unit]
+Description=Re-append the maintained section to the s2s voice context if regenerated
+After=network.target
+
+[Service]
+Type=oneshot
+# Adjust the path if your home directory or layout differs.
+ExecStart=/home/REPLACE-ME-USERNAME/workspace/voice/s2s-context/repair.sh
