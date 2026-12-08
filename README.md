@@ -252,7 +252,10 @@ throughout. The honest summary is that the 4-hour rhythm was real but
 temporary, most plausibly linked to the installation's activity level rather
 than to a standing clock. Build the cadence machinery anyway: it is both the
 repair guarantor while the grid holds and the instrument that tells you when
-it stops holding.
+it stops holding. Generation later resumed off-grid, 14h 55m after the last
+grid generation and during a second burst of user activity, and the watcher
+layer repaired it in 2 seconds with no schedule involved. The grid is a
+sometimes thing; the repair layers are the constant.
 
 Templates for both the hook and the cadence job are in
 `hook-and-cron-templates.md`.

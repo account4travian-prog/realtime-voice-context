@@ -69,6 +69,25 @@ Revised conclusions, stated plainly:
   installation the job's most valuable output was disproving the cadence it
   was built on.
 
+## Generation resumed, off-grid
+
+The silence did not last. **14h 55m after Generation 4**, a new generation
+landed at a time matching **no grid slot**, and the next expected slot after
+it passed with no generation either. Generation had therefore not died; it
+had left the grid.
+
+Two further observations:
+
+- The resumption happened during a second, separate period of heavy user
+  activity on the installation (questions, file work, a publish run), hours
+  after the first activity cluster ended. Two clusters, two bursts of
+  generation: the activity-linked hypothesis is strengthened, still not
+  proven.
+- The repair layers handled the off-grid generation without any schedule:
+  the filesystem watcher restored the maintained section **2 seconds** after
+  the write. The cadence job's role in this event was only to notice and log
+  that the grid had been missed again.
+
 ## Staleness between regenerations
 
 - The digest in place at the start of the study was already over 3 hours old
