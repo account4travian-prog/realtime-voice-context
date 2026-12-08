@@ -69,24 +69,42 @@ Revised conclusions, stated plainly:
   installation the job's most valuable output was disproving the cadence it
   was built on.
 
-## Generation resumed, off-grid
+## Generation resumed, off-grid: the burst pattern
 
 The silence did not last. **14h 55m after Generation 4**, a new generation
-landed at a time matching **no grid slot**, and the next expected slot after
-it passed with no generation either. Generation had therefore not died; it
-had left the grid.
+landed at a time matching **no grid slot**. It was followed by two more, at
+intervals of 4h 00m 04s and 4h 00m 03s, forming a second series of three
+generations on a **different phase** (about 5 minutes earlier in the hour
+than the first series). Then generation stopped again: the next three
+expected slots on the new phase all passed with no generation, and at the
+last check the digest in place was over 13 hours old.
 
-Two further observations:
+The full observed shape is therefore:
 
-- The resumption happened during a second, separate period of heavy user
-  activity on the installation (questions, file work, a publish run), hours
-  after the first activity cluster ended. Two clusters, two bursts of
-  generation: the activity-linked hypothesis is strengthened, still not
-  proven.
-- The repair layers handled the off-grid generation without any schedule:
-  the filesystem watcher restored the maintained section **2 seconds** after
-  the write. The cadence job's role in this event was only to notice and log
-  that the grid had been missed again.
+- **Series A:** 4 generations, exact 4-hour intervals, one phase.
+- **Silence:** 14h 55m, spanning several source-file changes.
+- **Series B:** 3 generations, exact 4-hour intervals, phase shifted by
+  about 5 minutes.
+- **Silence:** ongoing at the time of writing.
+
+Revised conclusions:
+
+- Within a series, the 4-hour interval is exact to within seconds. Between
+  series, neither the phase nor the timing carries over. There is no single
+  grid to anchor to; each series sets its own.
+- Both series ran during or near periods of heavy user activity on the
+  installation (build and test work in the first case; questions, file work,
+  and a publish run in the second), and both silences covered quiet periods.
+  An activity-linked trigger fits all observations so far. A timer that
+  re-anchors under some condition also fits. The mechanism remains unproven,
+  because nothing inside the installation ever shows the generator.
+- The repair layers handled every off-grid generation without any schedule:
+  the filesystem watcher restored the maintained section **1 to 2 seconds**
+  after each write. The cadence job's role in these events was only to
+  notice, log, and keep the watcher units installed.
+- Monitoring continues. The cadence job stays anchored to the original
+  series' grid on purpose: a fixed reference is what makes phase shifts and
+  silences measurable instead of anecdotal.
 
 ## Staleness between regenerations
 

@@ -253,9 +253,14 @@ temporary, most plausibly linked to the installation's activity level rather
 than to a standing clock. Build the cadence machinery anyway: it is both the
 repair guarantor while the grid holds and the instrument that tells you when
 it stops holding. Generation later resumed off-grid, 14h 55m after the last
-grid generation and during a second burst of user activity, and the watcher
-layer repaired it in 2 seconds with no schedule involved. The grid is a
-sometimes thing; the repair layers are the constant.
+grid generation, ran three more exact 4-hour cycles on a phase shifted by
+about 5 minutes, and stopped again. The pattern across both series is
+bursts: a few exact cycles, then silence, with each burst setting its own
+phase and both bursts sitting near periods of heavy activity. The watcher
+layer repaired every off-grid generation in 1 to 2 seconds with no schedule
+involved. The grid is a sometimes thing; the repair layers are the constant,
+and the cadence job, kept on its original grid as a fixed reference, is what
+turns the bursts and silences into measurements instead of impressions.
 
 Templates for both the hook and the cadence job are in
 `hook-and-cron-templates.md`.
@@ -277,7 +282,8 @@ Templates for both the hook and the cadence job are in
 - **The cadence is empirical, not contractual.** It can change without notice;
   that is why the maintenance job logs every cycle and reports breaks instead
   of assuming the grid forever. On the installation studied it did more than
-  change: after four exact cycles it ceased for at least 14 hours, leaving
-  the maintained section as the only living layer in the file. Plan for the
-  digest to be arbitrarily stale; the section, not the digest, is what voice
-  should rely on for anything time-sensitive.
+  change: generation ran in bursts of three to four exact cycles separated
+  by silences of 13-plus hours, leaving the maintained section as the only
+  living layer in the file for long stretches. Plan for the digest to be
+  arbitrarily stale; the section, not the digest, is what voice should rely
+  on for anything time-sensitive.
