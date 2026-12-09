@@ -79,12 +79,19 @@ than the first series). Then generation stopped again: the next three
 expected slots on the new phase all passed with no generation, and at the
 last check the digest in place was over 13 hours old.
 
+A third series has since run and completed. **Series C:** 4 generations on
+a phase about 7 minutes earlier than Series A (intervals 4h 00m 06s,
+4h 00m 04s, 4h 00m 05s), beginning after roughly a day and a half of silence
+and ending when its fifth expected slot passed with no generation.
+
 The full observed shape is therefore:
 
 - **Series A:** 4 generations, exact 4-hour intervals, one phase.
 - **Silence:** 14h 55m, spanning several source-file changes.
 - **Series B:** 3 generations, exact 4-hour intervals, phase shifted by
   about 5 minutes.
+- **Silence:** about 15 hours.
+- **Series C:** 4 generations, exact 4-hour intervals, phase shifted again.
 - **Silence:** ongoing at the time of writing.
 
 Revised conclusions:
@@ -92,12 +99,18 @@ Revised conclusions:
 - Within a series, the 4-hour interval is exact to within seconds. Between
   series, neither the phase nor the timing carries over. There is no single
   grid to anchor to; each series sets its own.
-- Both series ran during or near periods of heavy user activity on the
-  installation (build and test work in the first case; questions, file work,
-  and a publish run in the second), and both silences covered quiet periods.
-  An activity-linked trigger fits all observations so far. A timer that
-  re-anchors under some condition also fits. The mechanism remains unproven,
-  because nothing inside the installation ever shows the generator.
+- Series run **3 to 4 generations and stop**. All three observed series
+  ended the same way: an expected slot simply passed with no generation.
+  Series C's ending was called in advance from the pattern and then
+  observed, which is the point where a description starts earning the name
+  model.
+- All three series ran during or near periods of heavy user activity on the
+  installation (build and test work; questions, file work, and a publish
+  run; an active afternoon and evening), and the silences covered quiet
+  periods. An activity-linked trigger fits all observations so far. A timer
+  that re-anchors under some condition also fits. The mechanism remains
+  unproven, because nothing inside the installation ever shows the
+  generator.
 - The repair layers handled every off-grid generation without any schedule:
   the filesystem watcher restored the maintained section **1 to 2 seconds**
   after each write. The cadence job's role in these events was only to
